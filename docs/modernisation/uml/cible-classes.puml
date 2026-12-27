@@ -1,0 +1,31 @@
+@startuml
+title JeuDames - classes cibles conceptuelles (non AS-IS)
+class Partie {
+  +jouer(coup : Coup)
+  +joueurActif : Couleur
+}
+class Plateau
+class Piece {
+  +couleur : Couleur
+  +type : TypePiece
+}
+class Coup
+class Position
+interface Regles {
+  +coupsLegaux(partie : Partie) : Coup[]
+}
+enum Couleur {
+  BLANC
+  NOIR
+}
+enum TypePiece {
+  PION
+  DAME
+}
+Partie "1" *-- "1" Plateau
+Plateau "1" *-- "0..*" Piece
+Piece "1" --> "1" Position
+Coup "1" *-- "2..*" Position : trajet
+Partie "1" --> "1" Regles
+Regles ..> Coup
+@enduml
