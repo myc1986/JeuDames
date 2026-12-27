@@ -1,0 +1,54 @@
+@startuml
+title AS-IS partiel - c57ad213
+interface ICloneable
+interface IPion {
+  +Valeur() : string
+  +Clone() : object
+}
+interface ICase
+interface ITerrainJeu {
+  +PoserElement(c : Coordonnee, p : IPion)
+}
+abstract class Case {
+  #_value : IPion
+  #_maCoordonnee : Coordonnee
+  +EstOccupee() : bool
+}
+class CaseDames
+class CaseMorpion {
+  +GetPion() : IPion
+}
+class Plateau {
+  +PoserElement(c : Coordonnee, p : Pion)
+}
+class Pion
+class Coordonnee {
+  +X : int
+  +Y : int
+}
+class ConfigurationPartie {
+  +NbrCases : int
+  +NbrPions : int
+  +TailleGrille : int
+}
+interface IJoueur
+class Joueur
+IPion --|> ICloneable
+ICase --|> ICloneable
+Case ..|> ICase
+CaseDames --|> Case
+CaseMorpion --|> Case
+Pion ..|> IPion
+Plateau ..|> ITerrainJeu
+Coordonnee ..|> ICloneable
+ConfigurationPartie ..|> ICloneable
+Joueur ..|> IJoueur
+Case --> IPion
+Case --> Coordonnee
+Plateau --> ICase : dictionnaire
+Plateau ..> CaseMorpion : instancie
+note right of Plateau
+  Réalisation déclarée dans le code;
+  signatures incompatibles à vérifier.
+end note
+@enduml
